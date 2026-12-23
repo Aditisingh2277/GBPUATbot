@@ -1,4 +1,4 @@
-# 🎓 UniBot: University Query Chatbot for GBPUAT
+# 🎓 GBPUATBot: University Query Chatbot for GBPUAT
 
 UniBot is a Retrieval-Augmented Generation (RAG) chatbot built with [LangChain](https://www.langchain.com/), [Streamlit](https://streamlit.io/), and [ChromaDB](https://www.trychroma.com/). It helps students and visitors query information about the **College of Technology, GBPUAT**, including topics like admissions, academic calendar, campus facilities, and more.
 
