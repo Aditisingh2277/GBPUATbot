@@ -6,6 +6,8 @@ from langchain.prompts import PromptTemplate
 import chromadb
 from langchain.vectorstores import Chroma
 import os
+import html
+from create_db import process_documents, create_vector_store
 from dotenv import load_dotenv
 
 # from langchain_community.llms import Ollama
@@ -19,7 +21,14 @@ st.set_page_config(
 
 load_dotenv()
 
-UNIVERSITY_LOGO = r"D:\UNI QUERYBOT\UniBotv2\logo.png"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UNIVERSITY_LOGO = os.path.join(BASE_DIR, "logo.png")
+DB_DIR = os.path.join(BASE_DIR, "db")
+
+@st.cache_resource(show_spinner="Building the knowledge base (first run only)...")
+def ensure_db():
+    if not os.path.exists(os.path.join(DB_DIR, "chroma.sqlite3")):
+        create_vector_store(process_documents(), DB_DIR)
 
 # Custom CSS for dark theme
 st.markdown("""
@@ -105,7 +114,8 @@ CUSTOM_PROMPT = PromptTemplate(
     input_variables=["context", "question"]
 )
 
-def load_qa_chain(db_path="./db"):
+@st.cache_resource
+def load_qa_chain(db_path=DB_DIR):
     try:
         client = chromadb.PersistentClient(path=db_path)
         embeddings = HuggingFaceEmbeddings(
@@ -125,7 +135,7 @@ def load_qa_chain(db_path="./db"):
             # We have a choice here either using Ollama (i.e. running locally) or Groq
             llm=ChatGroq(
                 temperature=0.3,
-                model_name="meta-llama/llama-4-scout-17b-16e-instruct",
+                model_name="openai/gpt-oss-120b",
                 groq_api_key=os.getenv("GROQ_API_KEY")
             ),
             chain_type="stuff",
@@ -174,6 +184,7 @@ with st.container():
 
 # Initialize QA system
 if "qa_chain" not in st.session_state:
+    ensure_db()
     st.session_state.qa_chain = load_qa_chain()
 
 # Chat container
@@ -239,7 +250,7 @@ with chat_container:
         <div class="user-bubble">
             <span style="color: #58a6ff; font-size: 0.9em;">You:</span><br>
             <div style="padding: 0.5rem 0; color: #e0e0e0;">
-            {chat['question']}
+            {html.escape(chat['question'])}
             </div>
         </div>
         """, unsafe_allow_html=True)
