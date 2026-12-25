@@ -197,7 +197,7 @@ with st.form("chat_form", clear_on_submit=True):
         "Enter your question:", 
         height=100,
         key="query_input",
-        help="Press Ctrl+Enter to submit",
+        help="Press Enter ⏎ to submit | Shift+Enter ⏎ for new line",
         label_visibility="collapsed",
         placeholder="Ask your queries about GBPUAT here..."
     )
