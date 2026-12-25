@@ -53,7 +53,7 @@ def process_structured_text(content, filename):
 def process_documents():
     """Process documents with enhanced format support"""
     docs = []
-    input_dir = r"D:\UNI QUERYBOT\UniBotv2\data"
+    input_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
     
     if not os.path.exists(input_dir):
         raise FileNotFoundError(f"Data folder '{input_dir}' not found")
