@@ -162,7 +162,7 @@ col1, col2 = st.columns([1, 4])
 with col1:
     st.image(UNIVERSITY_LOGO, width=100)
 with col2:
-    st.title("UniBot - Academic Query Assistant")
+    st.title("GBPUATbot - Academic Query Assistant")
 
 # Welcome Section
 with st.container():
@@ -171,7 +171,7 @@ with st.container():
                 padding: 1.5rem;
                 border-radius: 15px;
                 margin: 1rem 0;">
-        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">🎓 Welcome to UniBot!</h3>
+        <h3 style="color: #ffffff; margin-bottom: 0.5rem;">🎓 Welcome to GBPUATbot!</h3>
         <p style="color: #e0e0e0; font-size: 1.1rem;">
         Ask me about:<br>
         • Admissions & Programs 📚<br>
@@ -197,32 +197,14 @@ with st.form("chat_form", clear_on_submit=True):
         "Enter your question:", 
         height=100,
         key="query_input",
-        help="Press Enter ⏎ to submit | Shift+Enter ⏎ for new line",
+        help="Press Ctrl+Enter to submit",
         label_visibility="collapsed",
         placeholder="Ask your queries about GBPUAT here..."
     )
     submit = st.form_submit_button("Ask Now", type="primary", use_container_width=True)
 
 # JavaScript injection for Enter key submission
-st.components.v1.html("""
-<script>
-const observer = new MutationObserver(() => {
-    const textarea = document.querySelector('textarea[aria-label="Enter your question:"]');
-    if (textarea) {
-        textarea.addEventListener('keydown', function(e) {
-            if(e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                const form = textarea.closest('form');
-                const button = form.querySelector('button[type="primary"]');
-                if(button) button.click();
-            }
-        });
-    }
-});
 
-observer.observe(document.body, { childList: true, subtree: true });
-</script>
-""")
 
 # Process query
 if submit and query:
