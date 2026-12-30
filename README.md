@@ -8,7 +8,7 @@ UniBot is a Retrieval-Augmented Generation (RAG) chatbot built with [LangChain](
 
 ## 📌 Features
 
-- 🔍 **Question Answering** from university documents (PDFs, DOCX, TXT, JSON Q&A)
+- 🔍 **Question Answering** from university documents (TXT, JSON Q&A)
 - 💬 **Live Chat Interface** using Streamlit with conversational history
 - 🧠 **Document Embedding** via HuggingFace BGE (`bge-base-en-v1.5`)
 - 🧾 **Source Citation**: Each answer links back to relevant documents
