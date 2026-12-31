@@ -21,7 +21,7 @@ UniBot is a Retrieval-Augmented Generation (RAG) chatbot built with [LangChain](
 UniBot/
 ├── chat.py # Streamlit chat UI
 ├── create_db.py # Script to process documents & build ChromaDB
-├── data/ # Folder containing university files (PDF, TXT, DOCX, JSON)
+├── data/ # Folder containing university files (TXT, JSON)
 ├── db/ # Output vector store (created after running create_db.py)
 ├── .env # Contains API keys (e.g., GROQ_API_KEY)
 └── README.me
